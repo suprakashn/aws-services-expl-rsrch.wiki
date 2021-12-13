@@ -24,7 +24,7 @@ If there is any output then the identity provider is already created. If no resu
     eksctl utils associate-iam-oidc-provider --cluster "<cluster-name>" --approve
 
 ## Step 3: Allow access to EMR on EKS to Fargate namespace
-This step is to provide EMR on EKS the access to the namespace created within the Fargate profile. In this example there were couple of namespaces created in the cluster (default, fp-dev).
+This step is to provide EMR on EKS the access to the namespace created within the Fargate profile. In this example there were couple of namespaces created in the cluster (default, kube-system).
   
     eksctl create iamidentitymapping \
       --cluster <cluster-name> \
@@ -32,7 +32,7 @@ This step is to provide EMR on EKS the access to the namespace created within th
       --service-name "emr-containers"
 
 ## Step 4: Establish trust between the namespace and IAM role
-The IAM role which would be used to execute the jobs would have to have the namespace as a trusted entity. For that you need to establish using the OIDC provider created earlier
+The IAM role which would be used to execute the jobs in the EMR would have to have the namespace as a trusted entity. For that you need to establish the trust using the OIDC provider created earlier
 
     aws emr-containers update-role-trust-policy \
       --cluster-name <cluster-name> \
