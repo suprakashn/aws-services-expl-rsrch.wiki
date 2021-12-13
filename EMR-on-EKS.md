@@ -7,7 +7,7 @@
 # Step 1: Create EKS Cluster
   Use the sample template (create_EKS_cluster.yaml) to create the EKS cluster. The template creates the cluster 2 fargate profiles (associated with 2 kubernetes namespaces). Execute the following command from the CLI.
   
-  --> eksctl create cluster -f create_EKS_cluster.yaml
+  `eksctl create cluster -f create_EKS_cluster.yaml`
   
 _NOTE: Since this cluster is based on Fargate, there would be no EC2 instance running after the creation of the cluster._
 
@@ -15,22 +15,22 @@ _NOTE: Since this cluster is based on Fargate, there would be no EC2 instance ru
 # Step 2: Identity provider creation
   Create an IAM OIDC provider for your cluster if it is already not created. In order to test that you can execute the following commands from CLI.
   
-  --> aws eks describe-cluster --name "<cluster-name>" --query "cluster.identity.oidc.issuer" --output text
-      Output Example: https://oidc.eks.us-east-2.amazonaws.com/id/115D1C58230BE51D6DCCE7A879E94066
+  `aws eks describe-cluster --name "<cluster-name>" --query "cluster.identity.oidc.issuer" --output text`
+  Output Example: https://oidc.eks.us-east-2.amazonaws.com/id/115D1C58230BE51D6DCCE7A879E94066
 	 
-  --> aws iam list-open-id-connect-providers | grep 115D1C58230BE51D6DCCE7A879E94066
-      If there is any output then the identity provider is already created. If no result then create IAM OIDC provider
+  `aws iam list-open-id-connect-providers | grep 115D1C58230BE51D6DCCE7A879E94066`
+  If there is any output then the identity provider is already created. If no result then create IAM OIDC provider
 	 
-  --> eksctl utils associate-iam-oidc-provider --cluster "<cluster-name>" --approve
+  `eksctl utils associate-iam-oidc-provider --cluster "<cluster-name>" --approve`
 
 
 # Step 3: Allow access to EMR on EKS to fargate namespace
   This step is to provide EMR on EKS the access to the namespace created within the fargate profile. In this example there were couple of namespaces created in the cluster (default, fp-dev).
   
-  --> eksctl create iamidentitymapping \
-       --cluster <cluster-name> \
-       --namespace <name-space> \
-       --service-name "emr-containers"
+`eksctl create iamidentitymapping \`
+  `--cluster <cluster-name> \`
+  `--namespace <name-space> \`
+  `--service-name "emr-containers"`
 
 	
 # Step 4: Establish trust between the namespace and IAM role
