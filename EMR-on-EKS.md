@@ -5,7 +5,7 @@
 * Install eksctl and kubectl in your system. Use these links for instructions (https://docs.aws.amazon.com/eks/latest/userguide/install-kubectl.html & https://docs.aws.amazon.com/eks/latest/userguide/eksctl.html)
 
 ## Step 1: Create EKS Cluster
-Use the sample template (create_EKS_cluster.yaml) to create the EKS cluster. The template creates the cluster 2 fargate profiles (associated with 2 kubernetes namespaces). Execute the following command from the CLI. Since this cluster is based on Fargate, there would be no EC2 instance running after the creation of the cluster.
+Use the sample template (create_EKS_cluster.yaml) to create the EKS cluster. The template creates the cluster with two Fargate profiles (associated with 2 kubernetes namespaces). Execute the following command from the CLI. Since this cluster is based on Fargate, there would be no EC2 instance running after the creation of the cluster.
 
     eksctl create cluster -f create_EKS_cluster.yaml
 
