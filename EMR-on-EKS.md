@@ -1,18 +1,18 @@
-Prerequisites:
+# Prerequisites:
  --> Install awscli and configure it with aws keys so that your system can interact with AWS.
  --> Install eksctl and kubectl in your system. Use these links for instructions (
    https://docs.aws.amazon.com/eks/latest/userguide/install-kubectl.html
    https://docs.aws.amazon.com/eks/latest/userguide/eksctl.html)
 
-Step 1: Create EKS Cluster
+# Step 1: Create EKS Cluster
   Use the sample template (create_EKS_cluster.yaml) to create the EKS cluster. The template creates the cluster 2 fargate profiles (associated with 2 kubernetes namespaces). Execute the following command from the CLI.
   
   --> eksctl create cluster -f create_EKS_cluster.yaml
   
-NOTE: Since this cluster is based on Fargate, there would be no EC2 instance running after the creation of the cluster.
+_NOTE: Since this cluster is based on Fargate, there would be no EC2 instance running after the creation of the cluster._
 
 
-Step 2: Identity provider creation
+# Step 2: Identity provider creation
   Create an IAM OIDC provider for your cluster if it is already not created. In order to test that you can execute the following commands from CLI.
   
   --> aws eks describe-cluster --name "<cluster-name>" --query "cluster.identity.oidc.issuer" --output text
@@ -24,7 +24,7 @@ Step 2: Identity provider creation
   --> eksctl utils associate-iam-oidc-provider --cluster "<cluster-name>" --approve
 
 
-Step 3: Allow access to EMR on EKS to fargate namespace
+# Step 3: Allow access to EMR on EKS to fargate namespace
   This step is to provide EMR on EKS the access to the namespace created within the fargate profile. In this example there were couple of namespaces created in the cluster (default, fp-dev).
   
   --> eksctl create iamidentitymapping \
@@ -33,7 +33,7 @@ Step 3: Allow access to EMR on EKS to fargate namespace
        --service-name "emr-containers"
 
 	
-Step 4: Establish trust between the namespace and IAM role
+# Step 4: Establish trust between the namespace and IAM role
   The IAM role which would be used to execute the jobs would have to have the namespace as a trusted entity. For that you need to establish using the OIDC provider created earlier
 
   --> aws emr-containers update-role-trust-policy \
@@ -42,7 +42,7 @@ Step 4: Establish trust between the namespace and IAM role
        --role-name <IAM-Role>
 	
 
-Step 5: Register EKS with EMR
+# Step 5: Register EKS with EMR
   Create the virtual cluster associated to the namespace. Keep a note of the virtual-cluster-id. It would be used to submit any jobs in the future
   
   --> aws emr-containers create-virtual-cluster \
@@ -58,7 +58,7 @@ Step 5: Register EKS with EMR
        }'
 	   
 
-Step 6: Submit spark job
+# Step 6: Submit spark job
   Submitting the spark job (with dynamic resource allocation) in the cluster
 
   --> aws emr-containers start-job-run \
