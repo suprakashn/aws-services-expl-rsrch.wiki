@@ -1,4 +1,5 @@
 # SUBMIT SPARK JOBS ON FARGATE CLUSTER
+This section of the document talks about creating EKS cluster using Fargate and submitting spark jobs directly within the cluster using EMR on EKS service. Information around containerization is covered in the next section.
 
 ## Prerequisites:
 * Install awscli and configure it with aws keys so that your system can interact with AWS.
@@ -129,6 +130,7 @@ Submitting the spark job (with dynamic resource allocation) in the cluster
       }'
 
 # SUBMIT CONTAINERIZED SPARK JOBS ON FARGATE CLUSTER
+This section talks about containerizing the spark jobs and submitting them to the EKS cluster. All the steps till Step-5 from the previous section are still required. Process of creating the image, registering it with ECR, spark job submission etc is covered here.
 
 ## Prerequisites:
 Install Docker: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/docker-basics.html
