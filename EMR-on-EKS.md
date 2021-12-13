@@ -16,9 +16,13 @@ _NOTE: Since this cluster is based on Fargate, there would be no EC2 instance ru
   Create an IAM OIDC provider for your cluster if it is already not created. In order to test that you can execute the following commands from CLI.
   
   `aws eks describe-cluster --name "<cluster-name>" --query "cluster.identity.oidc.issuer" --output text`
-  > Output Example: https://oidc.eks.us-east-2.amazonaws.com/id/115D1C58230BE51D6DCCE7A879E94066
+
+  Output Example: https://oidc.eks.us-east-2.amazonaws.com/id/115D1C58230BE51D6DCCE7A879E94066
+***
+
 	 
   `aws iam list-open-id-connect-providers | grep 115D1C58230BE51D6DCCE7A879E94066`
+
   If there is any output then the identity provider is already created. If no result then create IAM OIDC provider
 	 
   `eksctl utils associate-iam-oidc-provider --cluster "<cluster-name>" --approve`
