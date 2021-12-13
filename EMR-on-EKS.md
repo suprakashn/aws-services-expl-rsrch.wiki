@@ -134,6 +134,7 @@ This section talks about containerizing the spark jobs and submitting them to th
 
 ## Prerequisites:
 Install Docker: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/docker-basics.html
+
 Installation can be done on local system or an EC2 instance. For me I had some issues with the version and hence used an EC2 instance for Docker and further steps mentioned here.
 
 ## Step 1: Pull the required base image
