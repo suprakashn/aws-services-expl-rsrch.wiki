@@ -134,6 +134,7 @@ This section talks about containerizing the spark jobs and submitting them to th
 
 ## Prerequisites:
 Install Docker: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/docker-basics.html
+Installation can be done on local system or an EC2 instance. For me I had some issues with the version and hence used an EC2 instance for Docker and further steps mentioned here.
 
 ## Step 1: Pull the required base image
 To build the container, a base image has to be used. Use the link (https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/docker-custom-images-tag.html) to choose the base image. I have used the base image for US-EAST-2 for EMR Version 6.3.0.
