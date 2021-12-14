@@ -130,7 +130,7 @@ Submitting the spark job (with dynamic resource allocation) in the cluster
       }'
 
 # SUBMIT CONTAINERIZED SPARK JOBS ON FARGATE CLUSTER
-This section talks about containerizing the spark jobs and submitting them to the EKS cluster. All the steps till Step-5 from the previous section are still required. Process of creating the image, registering it with ECR, spark job submission etc is covered here.
+This section talks about containerizing the spark jobs and submitting them to the EKS cluster. All the steps till **Step-5** from the previous section are still required. Process of creating the image, registering it with ECR, spark job submission etc is covered here.
 
 ## Prerequisites:
 Install Docker: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/docker-basics.html
@@ -144,7 +144,7 @@ To build the container, a base image has to be used. Use the link (https://docs.
     docker pull 711395599931.dkr.ecr.us-east-2.amazonaws.com/spark/emr-6.3.0:latest
 
 ## Step 2: Build the container image 	
-Create a docker file which would be used to build the container image. Following command will create the final image using the base image and the docker file.
+Create a docker file which would be used to build the container image. A basic dockerfile is available in this repository for reference. Following command will create the final image using the base image and the docker file.
   
     docker build -t <image-name> .
 
