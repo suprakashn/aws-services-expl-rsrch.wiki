@@ -102,7 +102,7 @@ Submitting the spark job (with dynamic resource allocation) in the cluster
       --job-driver='{
         "sparkSubmitJobDriver": {
           "entryPoint": "s3://2482-bucket/code/sample.py",
-          "sparkSubmitParameters": "--conf spark.executor.instances=1 --conf spark.executor.memory=1G --conf spark.executor.cores=1 --conf spark.driver.cores=1
+          "sparkSubmitParameters": "--conf spark.executor.instances=1 --conf spark.executor.memory=1G --conf spark.executor.cores=1 --conf spark.driver.cores=1"
         }
       }'\
       --configuration-overrides='{
